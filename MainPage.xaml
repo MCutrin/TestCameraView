@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="TestCameraView.MainPage">
+
+    <Grid RowDefinitions="*,Auto" IgnoreSafeArea="True">
+
+        <!-- Vista previa de la cámara -->
+        <toolkit:CameraView
+        x:Name="Camera"
+        Grid.Row="0"
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill"
+        CameraFlashMode="Off"
+        ImageCaptureResolution="High"
+        MediaCaptured="OnMediaCaptured"
+        />
+
+        <!-- Footer con controles -->
+        <Grid Grid.Row="1"
+          BackgroundColor="Black"
+          Padding="0"
+          ColumnSpacing="10">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Botón back -->
+            <Button Text="&#x276E;" 
+                FontSize="24"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                Clicked="OnBackClicked"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Grid.Column="0"/>
+
+            <!-- Contador de fotos -->
+            <Label x:Name="LblContadorFotos"
+               Text="0 fotos"
+               TextColor="White"
+               FontSize="16"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"
+               Grid.Column="1"/>
+
+            <!-- Botón cámara -->
+            <Frame WidthRequest="25" HeightRequest="25"
+                Padding="0"
+                BackgroundColor="White"
+                CornerRadius="4"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Grid.Column="2">
+
+                <Button BackgroundColor="Transparent"
+                        Clicked="CmdCamaraClicked"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"/>
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>
